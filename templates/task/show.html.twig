@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de la tâche{% endblock %}
+
+{% block body %}
+    <h1>{{ task.title }}</h1>
+
+    <table class="table">
+        <tbody>
+        <tr>
+            <th>Description</th>
+            <td>{{ task.description }}</td>
+        </tr>
+        <tr>
+            <th>Statut</th>
+            <td>
+                {% if task.status %}
+                    <span class="badge bg-success">Terminée</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">À faire</span>
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <th>Créé le</th>
+            <td>{{ task.createdAt ? task.createdAt|date('d/m/Y H:i') : '' }}</td>
+        </tr>
+        <tr>
+            <th>Modifié le</th>
+            <td>{{ task.updatedAt ? task.updatedAt|date('d/m/Y H:i') : 'Jamais' }}</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-warning">Modifier</a>
+    <a href="{{ path('app_task_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    {{ include('task/_delete_form.html.twig') }}
+{% endblock %}

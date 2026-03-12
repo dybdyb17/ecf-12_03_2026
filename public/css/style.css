@@ -1,0 +1,35 @@
+.tache-card {
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+    transition: transform 0.2s;
+}
+.tache-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.tache-active {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+.tache-complete {
+    background-color: #d1e7dd;
+    border-left: 4px solid #198754;
+}
+.tache-card .tache-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+.tache-card .tache-description {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+.tache-card .tache-date {
+    color: #adb5bd;
+    font-size: 0.8rem;
+}
+.barre-recherche {
+    max-width: 300px;
+}

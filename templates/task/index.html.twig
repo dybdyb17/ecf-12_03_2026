@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Todo List{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Todo List</h1>
+        <div class="d-flex gap-2">
+            <form method="get" action="{{ path('app_task_index') }}" class="d-flex gap-2">
+                <input type="hidden" name="filter" value="{{ filter }}">
+                <input type="text" name="search" class="form-control barre-recherche" placeholder="cherche" value="{{ search ?? '' }}">
+            </form>
+            <a href="{{ path('app_task_new') }}" class="btn btn-primary">+ Ajoute une nouvelle tache VITE</a>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link {{ filter == 'all' ? 'active' : '' }}" href="{{ path('app_task_index', {filter: 'all'}) }}">Toutes</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ filter == 'active' ? 'active' : '' }}" href="{{ path('app_task_index', {filter: 'active'}) }}">tache en cours</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ filter == 'completed' ? 'active' : '' }}" href="{{ path('app_task_index', {filter: 'completed'}) }}">terminée</a>
+        </li>
+    </ul>
+
+    <div class="row g-3">
+        {% for task in tasks %}
+            <div class="col-md-4">
+                <div class="tache-card {{ task.status ? 'tache-complete' : 'tache-active' }}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="tache-title">{{ task.title }}</div>
+                        <div class="dropdown">
+                            <button class="btn btn-sm" data-bs-toggle="dropdown">...</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ path('app_task_show', {'id': task.id}) }}">Voir</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_task_edit', {'id': task.id}) }}">Modifier</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tache-description">
+                        {{ task.description|length > 80 ? task.description|slice(0, 80) ~ '...' : task.description }}
+                    </div>
+                    <div class="tache-date">
+                        {{ task.createdAt ? task.createdAt|date('H:i') : '' }} - {{ task.createdAt ? task.createdAt|date('d/m/Y') : '' }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Aucune tâche trouvée</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
